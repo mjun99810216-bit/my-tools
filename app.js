@@ -32,8 +32,8 @@ async function loadExpenses() {
 
 function render() {
   list.innerHTML = "";
-  let total = 0;
-  const totals = {};
+  const total = totalAmount(expenses);
+  const totals = categoryTotals(expenses);
   const today = new Date().toISOString().slice(0, 10);
   const thisMonth = today.slice(0, 7);
   let todayTotal = 0;
@@ -41,8 +41,6 @@ function render() {
   const keyword = searchInput.value.trim();
 
   for (const e of expenses) {
-    total = total + e.amount;
-    totals[e.category] = (totals[e.category] || 0) + e.amount;
     if (e.date === today) todayTotal = todayTotal + e.amount;
     if (e.date && e.date.slice(0, 7) === thisMonth) monthTotal = monthTotal + e.amount;
   }
