@@ -1,4 +1,4 @@
-
+render
 const client = window.supabase.createClient(
   "https://fnavpmixkjznwxucvsay.supabase.co",
   "sb_publishable_vJxV8OetagMYfdlyZ6kyKQ_An4d7WNB"
@@ -57,6 +57,23 @@ function render() {
       loadExpenses();
     });
     li.appendChild(del);
+    const edit = document.createElement("button");
+edit.textContent = "编辑";
+edit.addEventListener("click", async function () {
+  const newName = prompt("名字", e.name);
+  if (newName === null) return;
+  const newAmount = Number(prompt("金额", e.amount));
+  if (newName.trim() === "" || !(newAmount > 0)) {
+    alert("名字不能为空，金额要填大于 0 的数字");
+    return;
+  }
+  const { error } = await client.from("expenses")
+    .update({ name: newName.trim(), amount: newAmount })
+    .eq("id", e.id);
+  if (error) { alert("编辑失败：" + error.message); return; }
+  loadExpenses();
+});
+li.appendChild(edit);
     list.appendChild(li);
   }
 
