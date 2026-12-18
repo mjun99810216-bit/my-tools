@@ -109,3 +109,7 @@ document.getElementById("login").addEventListener("click", async function () {
 });
 
 showApp();
+document.getElementById("logoutBtn").addEventListener("click", async function () {
+  await client.auth.signOut();
+  location.reload();
+});
