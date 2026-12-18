@@ -10,6 +10,7 @@ const categoryInput = document.getElementById("category");
 const dateInput = document.getElementById("date");
 dateInput.value = new Date().toISOString().slice(0, 10);
 const searchInput = document.getElementById("search");
+const filterInput = document.getElementById("filterCategory");
 const list = document.getElementById("list");
 const totalEl = document.getElementById("total");
 
@@ -47,6 +48,7 @@ function render() {
 
   for (const e of expenses) {
     if (keyword !== "" && !e.name.includes(keyword)) continue;
+    if (filterInput.value !== "" && e.category !== filterInput.value) continue;
     const li = document.createElement("li");
     li.textContent = e.name + " · " + e.category + " · " + e.amount + " 元 ";
     const del = document.createElement("button");
@@ -86,6 +88,7 @@ li.appendChild(edit);
 }
 
 searchInput.addEventListener("input", render);
+filterInput.addEventListener("change", render);
 
 document.getElementById("add").addEventListener("click", async function () {
   const name = nameInput.value.trim();
